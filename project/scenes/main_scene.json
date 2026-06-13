@@ -1,0 +1,41 @@
+{
+  "id": "main_scene",
+  "name": "Main Scene",
+  "entities": [
+    {
+      "id": "square_01",
+      "name": "Square",
+      "components": {
+        "transform": {
+          "x": 100,
+          "y": 100,
+          "scaleX": 1,
+          "scaleY": 1,
+          "rotation": 0
+        },
+        "sprite": {
+          "type": "rect",
+          "color": "#ff0000",
+          "width": 32,
+          "height": 32,
+          "asset": null
+        }
+      },
+      "behaviors": [
+        {
+          "id": "auto_move_01",
+          "type": "AutoMoveBehavior",
+          "enabled": true,
+          "params": {
+            "speed": 120,
+            "direction": {
+              "x": 1,
+              "y": 0
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
+

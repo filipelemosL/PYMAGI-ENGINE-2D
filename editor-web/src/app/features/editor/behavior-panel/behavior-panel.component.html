@@ -1,0 +1,65 @@
+<section class="panel">
+  <header>Behaviors</header>
+
+  @if (entity(); as selected) {
+    <div class="behavior-list">
+      @for (behavior of selected.behaviors; track behavior.id) {
+        <button
+          type="button"
+          [class.active]="behavior.id === selectedBehavior()?.id"
+          (click)="selectBehavior(behavior.id)"
+        >
+          {{ behaviorService.displayName(behavior) }}
+        </button>
+      }
+    </div>
+
+    @if (selectedBehavior(); as behavior) {
+      <div class="behavior-editor">
+        <label class="check">
+          <input
+            type="checkbox"
+            [ngModel]="behavior.enabled"
+            (ngModelChange)="updateEnabled(selected.id, behavior.id, $event)"
+          />
+          Enabled
+        </label>
+
+        @if (isAutoMove(behavior)) {
+          @let params = autoMoveParams(behavior);
+          <label>
+            Speed
+            <input
+              type="number"
+              [ngModel]="params.speed"
+              (ngModelChange)="updateParam(selected.id, behavior.id, 'speed', $event)"
+            />
+          </label>
+          <div class="grid">
+            <label>
+              Direction X
+              <input
+                type="number"
+                step="0.1"
+                [ngModel]="params.direction.x"
+                (ngModelChange)="updateParam(selected.id, behavior.id, 'direction.x', $event)"
+              />
+            </label>
+            <label>
+              Direction Y
+              <input
+                type="number"
+                step="0.1"
+                [ngModel]="params.direction.y"
+                (ngModelChange)="updateParam(selected.id, behavior.id, 'direction.y', $event)"
+              />
+            </label>
+          </div>
+        }
+      </div>
+    }
+  } @else {
+    <p>No entity selected.</p>
+  }
+</section>
+

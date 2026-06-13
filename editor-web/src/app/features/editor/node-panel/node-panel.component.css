@@ -1,0 +1,47 @@
+.node-panel {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 8px;
+  min-height: 0;
+}
+
+header {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.node-list {
+  display: flex;
+  align-items: start;
+  gap: 10px;
+  overflow: auto;
+  border: 1px solid #d9dde5;
+  border-radius: 6px;
+  padding: 12px;
+  background: #ffffff;
+}
+
+.node {
+  display: grid;
+  gap: 4px;
+  min-width: 150px;
+  border: 1px solid #cfd5df;
+  border-radius: 6px;
+  padding: 10px;
+  background: #fbfcfe;
+}
+
+.node span {
+  color: #677080;
+  font-size: 11px;
+}
+
+.node strong {
+  font-size: 13px;
+}
+
+p {
+  color: #677080;
+  margin: 0;
+}
+

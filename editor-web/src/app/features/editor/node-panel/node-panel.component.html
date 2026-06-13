@@ -1,0 +1,16 @@
+<section class="node-panel">
+  <header>Behavior Nodes</header>
+  @if (graph(); as currentGraph) {
+    <div class="node-list">
+      @for (node of currentGraph.nodes; track node.id) {
+        <div class="node">
+          <span>{{ node.category }}</span>
+          <strong>{{ node.type }}</strong>
+        </div>
+      }
+    </div>
+  } @else {
+    <p>No behavior graph selected.</p>
+  }
+</section>
+

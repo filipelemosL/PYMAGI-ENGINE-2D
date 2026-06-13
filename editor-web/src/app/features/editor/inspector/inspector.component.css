@@ -1,0 +1,34 @@
+.panel {
+  display: grid;
+  gap: 14px;
+}
+
+header {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.group {
+  display: grid;
+  gap: 10px;
+}
+
+.group strong {
+  font-size: 12px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+p {
+  color: #677080;
+  margin: 0;
+}
+

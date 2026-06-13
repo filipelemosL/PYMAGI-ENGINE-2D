@@ -1,8 +1,10 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+from pathlib import Path
 
 from pymagi_engine.core.scene import Scene
+from pymagi_engine.core.scene_loader import load_scene_from_file
 from pymagi_engine.core.systems import MovementSystem, System
 from pymagi_engine.scripting.visual.runtime import VisualScriptRuntime
 
@@ -32,6 +34,10 @@ class Engine:
 
     def load_scene(self, scene: Scene) -> None:
         self.scene = scene
+        self.visual_scripts.bind_scene(self)
+
+    def load_scene_file(self, path: str | Path) -> None:
+        self.load_scene(load_scene_from_file(path))
 
     def module_report(self) -> list[str]:
         return [

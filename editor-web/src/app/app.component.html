@@ -1,0 +1,32 @@
+<main class="editor-shell">
+  <header class="topbar">
+    <div>
+      <strong>PYMAGI Editor</strong>
+      <span>{{ title() }}</span>
+    </div>
+    <nav>
+      <button type="button" [class.active]="isPlaying()" (click)="play()">Play</button>
+      <button type="button" (click)="pause()">Pause</button>
+      <button type="button" (click)="stop()">Stop</button>
+      <button type="button" (click)="save()">Save JSON</button>
+    </nav>
+  </header>
+
+  <section class="workspace">
+    <aside class="left-panel">
+      <pymagi-scene-hierarchy />
+      <pymagi-asset-browser />
+    </aside>
+
+    <section class="center-panel">
+      <pymagi-scene-preview />
+      <pymagi-node-panel />
+    </section>
+
+    <aside class="right-panel">
+      <pymagi-inspector />
+      <pymagi-behavior-panel />
+    </aside>
+  </section>
+</main>
+

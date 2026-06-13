@@ -10,4 +10,8 @@ build/
 coverage.xml
 .coverage
 htmlcov/
-
+editor-web/.angular/
+editor-web/dist/
+editor-web/node_modules/
+editor-web/src/assets/project/
+editor-web/dev-server.*.log

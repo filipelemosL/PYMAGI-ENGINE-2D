@@ -1,0 +1,16 @@
+<section class="panel">
+  <header>Hierarchy</header>
+  <div class="scene-name">{{ scene()?.name ?? 'No Scene' }}</div>
+  <div class="entity-list">
+    @for (entity of scene()?.entities ?? []; track entity.id) {
+      <button
+        type="button"
+        [class.active]="entity.id === selectedEntityId()"
+        (click)="select(entity.id)"
+      >
+        {{ entity.name }}
+      </button>
+    }
+  </div>
+</section>
+

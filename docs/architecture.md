@@ -13,10 +13,14 @@ but each layer already has a clear expansion point.
 
 ## Visual Scripting Direction
 
-Visual scripting is modeled as event-driven graphs. Event nodes such as `On Tick`
-start execution, links decide flow, and connected nodes mutate engine state through
-explicit handlers. This keeps the graph serializable and editor-friendly while still
-being easy to test with normal Python.
+Visual scripting must evolve through a clear runtime path:
+
+Behavior -> NodeGraph -> Compiler -> Instruction list -> VirtualMachine ->
+EngineBindings.
+
+Event nodes such as `OnUpdate` start execution, links describe flow/data
+relationships, the compiler creates a simple linear instruction list, and the VM
+calls safe engine bindings. The VM should not freely mutate engine internals.
 
 Planned growth:
 
@@ -26,8 +30,44 @@ Planned growth:
 - live graph execution overlay in the editor;
 - sandboxed user-authored Python nodes.
 
+## Editor And Runtime Boundary
+
+The future Angular editor in `editor-web` must not import Python runtime internals,
+instantiate engine classes, or manipulate real runtime objects directly.
+
+Correct separation:
+
+- Scene Data: pure JSON.
+- Runtime: executes data.
+- Editor: modifies data.
+- Bridge/API: synchronizes data and runtime commands.
+
+The web preview is an editing tool. The engine remains the source of truth for
+runtime behavior.
+
+## Architecture Change Protocol
+
+Before changing layer boundaries, data contracts, visual scripting execution, VM
+rules, bridge message shape, or code standards, read
+`docs/architecture-decision-protocol.md` and ask the user for approval. The request
+must explain why to proceed and why not to proceed.
+
+## Next Vertical Slice
+
+The current implementation keeps the moving square working while moving the logic
+into an `AutoMoveBehavior` loaded from JSON:
+
+1. Load scene JSON.
+2. Create runtime entity with Transform, Sprite, and AutoMoveBehavior.
+3. Compile the behavior graph into instructions.
+4. Execute it through the VM and EngineBindings.
+5. Prepare Angular editor data services, preview, inspector, and mock bridge.
+
+Items 1-5 are implemented as the current vertical slice. The editor uses a synced
+asset copy of `project/` at build/start time, while `project/` remains the source
+of truth for editable scene data.
+
 ## 3D Expansion Slot
 
 This project is 2D-first, but the core exposes a `Rendering3DExpansionSlot` module
 marker so later 2.5D/3D work can be introduced through adapters instead of a rewrite.
-

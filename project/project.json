@@ -1,0 +1,13 @@
+{
+  "id": "pymagi_demo_project",
+  "name": "PYMAGI Demo Project",
+  "defaultScene": "main_scene",
+  "scenes": [
+    "scenes/main_scene.json"
+  ],
+  "assets": [],
+  "behaviors": [
+    "AutoMoveBehavior"
+  ]
+}
+

@@ -14,8 +14,10 @@ class Transform2D:
 
 @dataclass(slots=True)
 class Sprite2D:
+    sprite_type: str = "rect"
     color: tuple[int, int, int] = (20, 184, 166)
     size: Vec2 = Vec2(32.0, 32.0)
+    asset: str | None = None
 
 
 @dataclass(slots=True)
@@ -23,4 +25,3 @@ class KinematicBody2D:
     velocity: Vec2 = Vec2()
     acceleration: Vec2 = Vec2()
     max_speed: float = 480.0
-

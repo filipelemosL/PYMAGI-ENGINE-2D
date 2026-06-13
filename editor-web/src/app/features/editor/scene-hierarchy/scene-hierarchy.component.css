@@ -1,0 +1,27 @@
+.panel {
+  display: grid;
+  gap: 10px;
+}
+
+header {
+  color: #20242c;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.scene-name {
+  color: #677080;
+  font-size: 12px;
+}
+
+.entity-list {
+  display: grid;
+  gap: 6px;
+}
+
+button {
+  justify-content: flex-start;
+  padding: 0 10px;
+  text-align: left;
+}
+

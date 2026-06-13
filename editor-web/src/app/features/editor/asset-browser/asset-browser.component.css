@@ -1,0 +1,34 @@
+.panel {
+  display: grid;
+  gap: 10px;
+}
+
+header {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.asset-list {
+  display: grid;
+  gap: 6px;
+}
+
+.asset-row {
+  display: grid;
+  gap: 3px;
+  border: 1px solid #d9dde5;
+  border-radius: 6px;
+  padding: 8px;
+  background: #ffffff;
+}
+
+.asset-row strong {
+  font-size: 12px;
+}
+
+.asset-row span {
+  color: #677080;
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+

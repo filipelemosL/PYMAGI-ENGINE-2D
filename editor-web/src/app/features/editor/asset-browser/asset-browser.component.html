@@ -1,0 +1,12 @@
+<section class="panel">
+  <header>Assets</header>
+  <div class="asset-list">
+    @for (asset of assets(); track asset.id) {
+      <div class="asset-row">
+        <strong>{{ asset.name }}</strong>
+        <span>{{ asset.path }}</span>
+      </div>
+    }
+  </div>
+</section>
+

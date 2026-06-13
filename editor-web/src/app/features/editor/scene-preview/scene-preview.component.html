@@ -1,0 +1,36 @@
+<section class="preview-shell">
+  <header>Scene Preview</header>
+  <svg
+    #stage
+    viewBox="0 0 640 360"
+    role="img"
+    (pointermove)="moveSelected($event)"
+    (pointerup)="stopDrag()"
+    (pointerleave)="stopDrag()"
+  >
+    <defs>
+      <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+        <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#d9dee7" stroke-width="1" />
+      </pattern>
+    </defs>
+    <rect width="640" height="360" fill="#ffffff" (click)="clearSelection($event)" />
+    <rect width="640" height="360" fill="url(#grid)" (click)="clearSelection($event)" />
+
+    @for (entity of scene()?.entities ?? []; track entity.id) {
+      @if (entity.components.sprite) {
+        <rect
+          class="entity"
+          [class.selected]="entity.id === selectedEntityId()"
+          [attr.x]="entity.components.transform.x"
+          [attr.y]="entity.components.transform.y"
+          [attr.width]="entity.components.sprite.width"
+          [attr.height]="entity.components.sprite.height"
+          [attr.fill]="entity.components.sprite.color"
+          rx="4"
+          (pointerdown)="select(entity, $event)"
+          (click)="keepSelected($event)"
+        />
+      }
+    }
+  </svg>
+</section>

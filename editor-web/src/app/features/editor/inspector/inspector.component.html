@@ -1,0 +1,104 @@
+<section class="panel">
+  <header>Inspector</header>
+
+  @if (entity(); as selected) {
+    <label>
+      Name
+      <input [ngModel]="selected.name" (ngModelChange)="updateName(selected.id, $event)" />
+    </label>
+
+    <div class="group">
+      <strong>Transform</strong>
+      <div class="grid">
+        <label>
+          X
+          <input
+            type="number"
+            [ngModel]="selected.components.transform.x"
+            (ngModelChange)="updateTransform(selected.id, 'x', $event)"
+          />
+        </label>
+        <label>
+          Y
+          <input
+            type="number"
+            [ngModel]="selected.components.transform.y"
+            (ngModelChange)="updateTransform(selected.id, 'y', $event)"
+          />
+        </label>
+        <label>
+          Scale X
+          <input
+            type="number"
+            step="0.1"
+            [ngModel]="selected.components.transform.scaleX"
+            (ngModelChange)="updateTransform(selected.id, 'scaleX', $event)"
+          />
+        </label>
+        <label>
+          Scale Y
+          <input
+            type="number"
+            step="0.1"
+            [ngModel]="selected.components.transform.scaleY"
+            (ngModelChange)="updateTransform(selected.id, 'scaleY', $event)"
+          />
+        </label>
+        <label>
+          Rotation
+          <input
+            type="number"
+            [ngModel]="selected.components.transform.rotation"
+            (ngModelChange)="updateTransform(selected.id, 'rotation', $event)"
+          />
+        </label>
+      </div>
+    </div>
+
+    @if (selected.components.sprite; as sprite) {
+      <div class="group">
+        <strong>Sprite</strong>
+        <div class="grid">
+          <label>
+            Type
+            <select [ngModel]="sprite.type" (ngModelChange)="updateSprite(selected.id, 'type', $event)">
+              <option value="rect">rect</option>
+              <option value="sprite">sprite</option>
+            </select>
+          </label>
+          <label>
+            Color
+            <input
+              type="color"
+              [ngModel]="sprite.color"
+              (ngModelChange)="updateSprite(selected.id, 'color', $event)"
+            />
+          </label>
+          <label>
+            Width
+            <input
+              type="number"
+              [ngModel]="sprite.width"
+              (ngModelChange)="updateSprite(selected.id, 'width', $event)"
+            />
+          </label>
+          <label>
+            Height
+            <input
+              type="number"
+              [ngModel]="sprite.height"
+              (ngModelChange)="updateSprite(selected.id, 'height', $event)"
+            />
+          </label>
+          <label class="wide">
+            Asset
+            <input [ngModel]="sprite.asset ?? ''" (ngModelChange)="updateSprite(selected.id, 'asset', $event)" />
+          </label>
+        </div>
+      </div>
+    }
+  } @else {
+    <p>No entity selected.</p>
+  }
+</section>
+
