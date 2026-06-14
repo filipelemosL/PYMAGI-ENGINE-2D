@@ -1,32 +1,32 @@
 <main class="editor-shell">
-  <header class="topbar">
-    <div>
-      <strong>PYMAGI Editor</strong>
-      <span>{{ title() }}</span>
-    </div>
-    <nav>
-      <button type="button" [class.active]="isPlaying()" (click)="play()">Play</button>
-      <button type="button" (click)="pause()">Pause</button>
-      <button type="button" (click)="stop()">Stop</button>
-      <button type="button" (click)="save()">Save JSON</button>
+  <pymagi-scene-preview />
+
+  <header class="tool-header panel-from-top">
+    <p>Ferramentas</p>
+    <nav aria-label="Ferramentas">
+      <div class="tool-dropdown">
+        <button type="button" class="tool-button" (click)="toggleAddMenu()">Add</button>
+        @if (addMenuOpen()) {
+          <div class="dropdown-menu appear-center">
+            <span>Objetos</span>
+            <button type="button" (click)="addObject('rect')">Quadrado</button>
+            <button type="button" (click)="addObject('circle')">Círculo</button>
+            <button type="button" (click)="addObject('triangle')">Triângulo</button>
+          </div>
+        }
+      </div>
+      <button type="button" class="tool-button" (click)="save()">Salvar</button>
+      <button type="button" class="play-button" [class.active]="isPlaying()" (click)="togglePlay()">
+        @if (isPlaying()) {
+          <span aria-hidden="true">■</span>
+          Stop
+        } @else {
+          <span aria-hidden="true">▶</span>
+          Play
+        }
+      </button>
     </nav>
   </header>
 
-  <section class="workspace">
-    <aside class="left-panel">
-      <pymagi-scene-hierarchy />
-      <pymagi-asset-browser />
-    </aside>
-
-    <section class="center-panel">
-      <pymagi-scene-preview />
-      <pymagi-node-panel />
-    </section>
-
-    <aside class="right-panel">
-      <pymagi-inspector />
-      <pymagi-behavior-panel />
-    </aside>
-  </section>
+  <pymagi-basic-properties />
 </main>
-

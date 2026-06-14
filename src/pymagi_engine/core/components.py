@@ -17,6 +17,7 @@ class Sprite2D:
     sprite_type: str = "rect"
     color: tuple[int, int, int] = (20, 184, 166)
     size: Vec2 = Vec2(32.0, 32.0)
+    visible: bool = True
     asset: str | None = None
 
 

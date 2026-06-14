@@ -59,6 +59,28 @@ export class ScenePreviewComponent {
     this.hasDragged = false;
   }
 
+  protected rotationTransform(entity: Entity): string {
+    const sprite = entity.components.sprite;
+    if (!sprite || entity.components.transform.rotation === 0) {
+      return '';
+    }
+    const centerX = entity.components.transform.x + sprite.width / 2;
+    const centerY = entity.components.transform.y + sprite.height / 2;
+    return `rotate(${entity.components.transform.rotation} ${centerX} ${centerY})`;
+  }
+
+  protected trianglePoints(entity: Entity): string {
+    const sprite = entity.components.sprite;
+    if (!sprite) {
+      return '';
+    }
+    const x = entity.components.transform.x;
+    const y = entity.components.transform.y;
+    const width = sprite.width;
+    const height = sprite.height;
+    return `${x + width / 2},${y} ${x + width},${y + height} ${x},${y + height}`;
+  }
+
   private toScenePoint(event: PointerEvent): { x: number; y: number } {
     const svg = this.stage?.nativeElement;
     if (!svg) {

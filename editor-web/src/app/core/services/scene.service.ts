@@ -7,6 +7,7 @@ import { Behavior, Entity, Scene } from '../models/scene.model';
 import { SelectionService } from './selection.service';
 
 const DEFAULT_SCENE_URL = '/assets/project/scenes/main_scene.json';
+export type SceneObjectKind = 'rect' | 'circle' | 'triangle';
 
 @Injectable({ providedIn: 'root' })
 export class SceneService {
@@ -39,6 +40,20 @@ export class SceneService {
     this.selection.selectEntity(entityId);
   }
 
+  addEntity(kind: SceneObjectKind): void {
+    const scene = this.currentScene();
+    if (!scene) {
+      return;
+    }
+
+    const entity = createSceneEntity(kind, scene.entities.length + 1);
+    this.currentScene.set({
+      ...scene,
+      entities: [...scene.entities, entity],
+    });
+    this.selection.selectEntity(entity.id);
+  }
+
   updateEntityName(entityId: string, name: string): void {
     this.updateEntity(entityId, (entity) => ({ ...entity, name }));
   }
@@ -56,7 +71,7 @@ export class SceneService {
     }));
   }
 
-  updateSprite(entityId: string, key: string, value: string | number | null): void {
+  updateSprite(entityId: string, key: string, value: string | number | boolean | null): void {
     this.updateEntity(entityId, (entity) => {
       const sprite = entity.components.sprite;
       if (!sprite) {
@@ -124,6 +139,37 @@ export class SceneService {
       entities: scene.entities.map((entity) => (entity.id === entityId ? updater(entity) : entity)),
     });
   }
+}
+
+function createSceneEntity(kind: SceneObjectKind, index: number): Entity {
+  const names: Record<SceneObjectKind, string> = {
+    rect: 'Quadrado',
+    circle: 'Circulo',
+    triangle: 'Triangulo',
+  };
+
+  return {
+    id: `${kind}_${Date.now()}_${index}`,
+    name: `${names[kind]} ${index}`,
+    components: {
+      transform: {
+        x: 288,
+        y: 164,
+        scaleX: 1,
+        scaleY: 1,
+        rotation: 0,
+      },
+      sprite: {
+        type: kind,
+        color: '#ff4757',
+        width: 32,
+        height: 32,
+        visible: true,
+        asset: null,
+      },
+    },
+    behaviors: [],
+  };
 }
 
 function updateBehaviorParam(

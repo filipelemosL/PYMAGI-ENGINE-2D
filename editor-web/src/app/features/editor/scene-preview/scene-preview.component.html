@@ -1,5 +1,4 @@
 <section class="preview-shell">
-  <header>Scene Preview</header>
   <svg
     #stage
     viewBox="0 0 640 360"
@@ -10,26 +9,69 @@
   >
     <defs>
       <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
-        <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#d9dee7" stroke-width="1" />
+        <path d="M 32 0 L 0 0 0 32" fill="none" stroke="rgba(255,255,255,0.36)" stroke-width="1" />
       </pattern>
     </defs>
-    <rect width="640" height="360" fill="#ffffff" (click)="clearSelection($event)" />
-    <rect width="640" height="360" fill="url(#grid)" (click)="clearSelection($event)" />
+    <rect width="640" height="360" fill="#08121b" (click)="clearSelection($event)" />
+    <rect width="640" height="360" fill="url(#grid)" opacity="0.95" (click)="clearSelection($event)" />
 
     @for (entity of scene()?.entities ?? []; track entity.id) {
       @if (entity.components.sprite) {
-        <rect
-          class="entity"
-          [class.selected]="entity.id === selectedEntityId()"
-          [attr.x]="entity.components.transform.x"
-          [attr.y]="entity.components.transform.y"
-          [attr.width]="entity.components.sprite.width"
-          [attr.height]="entity.components.sprite.height"
-          [attr.fill]="entity.components.sprite.color"
-          rx="4"
-          (pointerdown)="select(entity, $event)"
-          (click)="keepSelected($event)"
-        />
+        @if (entity.components.sprite.visible) {
+          @if (entity.id === selectedEntityId()) {
+            <line
+              class="selection-axis"
+              x1="0"
+              [attr.y1]="entity.components.transform.y + entity.components.sprite.height / 2"
+              x2="640"
+              [attr.y2]="entity.components.transform.y + entity.components.sprite.height / 2"
+            />
+            <line
+              class="selection-axis"
+              [attr.x1]="entity.components.transform.x + entity.components.sprite.width / 2"
+              y1="0"
+              [attr.x2]="entity.components.transform.x + entity.components.sprite.width / 2"
+              y2="360"
+            />
+          }
+          <g [attr.transform]="rotationTransform(entity)">
+            @if (entity.components.sprite.type === 'circle') {
+              <ellipse
+                class="entity"
+                [class.selected]="entity.id === selectedEntityId()"
+                [attr.cx]="entity.components.transform.x + entity.components.sprite.width / 2"
+                [attr.cy]="entity.components.transform.y + entity.components.sprite.height / 2"
+                [attr.rx]="entity.components.sprite.width / 2"
+                [attr.ry]="entity.components.sprite.height / 2"
+                [attr.fill]="entity.components.sprite.color"
+                (pointerdown)="select(entity, $event)"
+                (click)="keepSelected($event)"
+              />
+            } @else if (entity.components.sprite.type === 'triangle') {
+              <polygon
+                class="entity"
+                [class.selected]="entity.id === selectedEntityId()"
+                [attr.points]="trianglePoints(entity)"
+                [attr.fill]="entity.components.sprite.color"
+                (pointerdown)="select(entity, $event)"
+                (click)="keepSelected($event)"
+              />
+            } @else {
+              <rect
+                class="entity"
+                [class.selected]="entity.id === selectedEntityId()"
+                [attr.x]="entity.components.transform.x"
+                [attr.y]="entity.components.transform.y"
+                [attr.width]="entity.components.sprite.width"
+                [attr.height]="entity.components.sprite.height"
+                [attr.fill]="entity.components.sprite.color"
+                rx="0"
+                (pointerdown)="select(entity, $event)"
+                (click)="keepSelected($event)"
+              />
+            }
+          </g>
+        }
       }
     }
   </svg>

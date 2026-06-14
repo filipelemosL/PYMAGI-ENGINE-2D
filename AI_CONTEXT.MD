@@ -33,6 +33,18 @@ complexidade aos poucos, guiada pela curiosidade do usuario.
 - O editor manipula dados puros, salva JSON e conversa com a engine por Bridge/API.
 - A engine continua sendo a fonte da verdade do runtime.
 - O preview web e ferramenta de edicao, nao copia completa da runtime.
+- A interface do editor deve ser scene-first: o preview ocupa a tela inteira e
+  paineis como propriedades, hierarquia e behaviors aparecem como overlays
+  contextuais apenas quando fizerem parte do aprendizado/fluxo atual.
+- A primeira camada de aprendizado ao selecionar uma entidade mostra apenas
+  propriedades basicas: Nome, Tipo, Posicao X, Posicao Y, Largura, Altura,
+  Rotacao e Visivel. Colisao e propriedades avancadas ficam para etapas futuras.
+- Animacoes permitidas para o editor ficam em `editor-web/ANIMATIONS`. Antes de
+  usar ou criar uma animacao que nao esteja nessa pasta, perguntar ao usuario se
+  pode prosseguir e explicar por que as animacoes existentes nao bastam.
+- A toolbar do editor deve priorizar dropdowns progressivos. O primeiro dropdown
+  ativo e `Add`, com a categoria `Objetos` permitindo adicionar Quadrado, Circulo
+  e Triangulo como dados puros da cena.
 
 ## Protocolo Obrigatorio de Mudanca Arquitetural
 
@@ -83,6 +95,17 @@ fluxos principais mudarem. Registre mudancas relevantes no log abaixo.
 
 ## Log de Modificacoes
 
+- 2026-06-14: Toolbar reorganizada com titulo no topo esquerdo, controles abaixo,
+  dropdown `Add > Objetos` para Quadrado/Circulo/Triangulo, e botao unico
+  Play/Stop com icone textual. Preview Angular e renderer Pygame passam a suportar
+  rect, circle e triangle.
+- 2026-06-14: Adicionada diretriz de animacoes do editor: usar apenas animacoes
+  catalogadas em `editor-web/ANIMATIONS`; qualquer animacao fora da lista exige
+  aprovacao previa.
+- 2026-06-14: Editor migrado para interface scene-first. O `ScenePreview` ocupa a
+  viewport inteira com grid escuro; a toolbar fica sobreposta no topo; ao selecionar
+  uma entidade aparece apenas o overlay `Propriedades Basicas`. `Sprite` passou a
+  ter `visible` no JSON/model/runtime para controlar exibicao.
 - 2026-06-13: Criado `editor-web` Angular 21 com shell de editor, models,
   `SceneService`, `SelectionService`, `AssetService`, `EngineBridgeService`,
   `BehaviorService`, `NodeGraphService`, hierarquia, preview SVG, inspector,

@@ -58,6 +58,7 @@ def _load_sprite(data: dict[str, Any]) -> Sprite2D:
         sprite_type=str(data.get("type", "rect")),
         color=_hex_to_rgb(str(data.get("color", "#14b8a6"))),
         size=Vec2(float(data.get("width", 32)), float(data.get("height", 32))),
+        visible=bool(data.get("visible", True)),
         asset=data.get("asset"),
     )
 
@@ -72,4 +73,3 @@ def _hex_to_rgb(value: str) -> tuple[int, int, int]:
         int(normalized[2:4], 16),
         int(normalized[4:6], 16),
     )
-

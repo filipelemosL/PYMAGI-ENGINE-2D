@@ -1,0 +1,67 @@
+@import "../../../../../ANIMATIONS/animation-samples.css";
+
+.basic-properties {
+  position: fixed;
+  right: 26px;
+  bottom: 0px;
+  z-index: 20;
+  display: grid;
+  gap: 12px;
+  width: min(330px, calc(100vw - 32px));
+  max-height: calc(100vh - 150px);
+  overflow: auto;
+  /* border: 1px solid rgba(255, 255, 255, 0.12); */
+  border-radius: 8px 8px 0px 0px;
+  padding: 22px 26px 24px;
+  background: rgba(42, 43, 44, 0.459);
+  /* box-shadow: 0 18px 60px rgba(0, 0, 0, 0.42); */
+  color: #ffffff;
+  backdrop-filter: blur(8px);
+}
+
+header {
+  font-size: 28px;
+  line-height: 1.15;
+}
+
+label {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+input,
+select {
+  border-color: rgba(255, 255, 255, 0.2);
+  background: rgba(5, 8, 12, 0.76);
+  color: #ffffff;
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.visible-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #ffffff;
+  font-size: 15px;
+}
+
+.visible-toggle input {
+  width: 18px;
+  height: 18px;
+}
+
+@media (max-width: 720px) {
+  .basic-properties {
+    right: 12px;
+    bottom: 12px;
+    padding: 18px;
+  }
+
+  header {
+    font-size: 22px;
+  }
+}

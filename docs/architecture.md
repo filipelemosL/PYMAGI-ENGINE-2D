@@ -45,6 +45,22 @@ Correct separation:
 The web preview is an editing tool. The engine remains the source of truth for
 runtime behavior.
 
+## Progressive Editor Interface
+
+The editor interface is scene-first. The scene preview occupies the whole viewport,
+and editor controls appear as contextual overlays above it. The first selection
+overlay only exposes basic entity properties: name, type, position, size, rotation,
+and visibility. Advanced panels such as collision, behavior graphs, assets, and
+hierarchy should be introduced later only when the workflow needs them.
+
+Editor animations must come from `editor-web/ANIMATIONS`. If a needed animation is
+not listed there, ask the user before adding or using it, and explain why the
+existing animation catalog is not enough.
+
+The toolbar should grow through progressive dropdowns. The first active dropdown is
+`Add`, starting with `Objetos`: square, circle, and triangle. These objects are
+created as pure scene data and rendered by the preview.
+
 ## Architecture Change Protocol
 
 Before changing layer boundaries, data contracts, visual scripting execution, VM

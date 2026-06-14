@@ -1,24 +1,13 @@
-import { Component, computed, inject, OnInit } from '@angular/core';
+import { Component, computed, inject, OnInit, signal } from '@angular/core';
 
-import { AssetBrowserComponent } from './features/editor/asset-browser/asset-browser.component';
-import { BehaviorPanelComponent } from './features/editor/behavior-panel/behavior-panel.component';
-import { InspectorComponent } from './features/editor/inspector/inspector.component';
-import { NodePanelComponent } from './features/editor/node-panel/node-panel.component';
-import { SceneHierarchyComponent } from './features/editor/scene-hierarchy/scene-hierarchy.component';
+import { BasicPropertiesComponent } from './features/editor/basic-properties/basic-properties.component';
 import { ScenePreviewComponent } from './features/editor/scene-preview/scene-preview.component';
 import { EngineBridgeService } from './core/engine-bridge/engine-bridge.service';
-import { SceneService } from './core/services/scene.service';
+import { SceneObjectKind, SceneService } from './core/services/scene.service';
 
 @Component({
   selector: 'pymagi-root',
-  imports: [
-    AssetBrowserComponent,
-    BehaviorPanelComponent,
-    InspectorComponent,
-    NodePanelComponent,
-    SceneHierarchyComponent,
-    ScenePreviewComponent,
-  ],
+  imports: [BasicPropertiesComponent, ScenePreviewComponent],
   templateUrl: './app.component.html',
   styleUrl: './app.component.css',
 })
@@ -29,25 +18,30 @@ export class AppComponent implements OnInit {
   protected readonly scene = this.sceneService.currentScene;
   protected readonly isPlaying = this.bridge.isPlaying;
   protected readonly title = computed(() => this.scene()?.name ?? 'PYMAGI Editor');
+  protected readonly addMenuOpen = signal(false);
 
   async ngOnInit(): Promise<void> {
     await this.sceneService.loadDefaultScene();
   }
 
-  protected play(): void {
+  protected togglePlay(): void {
+    if (this.isPlaying()) {
+      this.bridge.stop();
+      return;
+    }
     this.bridge.play();
   }
 
-  protected pause(): void {
-    this.bridge.pause();
+  protected toggleAddMenu(): void {
+    this.addMenuOpen.update((open) => !open);
   }
 
-  protected stop(): void {
-    this.bridge.stop();
+  protected addObject(kind: SceneObjectKind): void {
+    this.sceneService.addEntity(kind);
+    this.addMenuOpen.set(false);
   }
 
   protected async save(): Promise<void> {
     await this.sceneService.saveScene();
   }
 }
-

@@ -25,10 +25,11 @@ export interface TransformComponent {
 }
 
 export interface SpriteComponent {
-  type: 'rect' | 'sprite';
+  type: 'rect' | 'circle' | 'triangle' | 'sprite';
   color: string;
   width: number;
   height: number;
+  visible: boolean;
   asset: string | null;
 }
 
@@ -43,4 +44,3 @@ export interface AutoMoveParams {
   speed: number;
   direction: Vector2;
 }
-

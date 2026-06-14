@@ -1,0 +1,81 @@
+/* Tabs/panels entering from screen edges. Final state is always transform:none. */
+.panel-from-bottom {
+  animation: panel-from-bottom 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.panel-from-top {
+  animation: panel-from-top 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.panel-from-left {
+  animation: panel-from-left 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.panel-from-right {
+  animation: panel-from-right 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* For contextual elements that appear near the middle of the scene. */
+.appear-center {
+  animation: appear-center 0.28s ease-out both;
+}
+
+@keyframes panel-from-bottom {
+  0% {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes panel-from-top {
+  0% {
+    opacity: 0;
+    transform: translateY(-28px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes panel-from-left {
+  0% {
+    opacity: 0;
+    transform: translateX(-28px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes panel-from-right {
+  0% {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes appear-center {
+  0% {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}

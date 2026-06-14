@@ -1,0 +1,77 @@
+@if (entity(); as selected) {
+  @if (selected.components.sprite; as sprite) {
+    <section class="basic-properties panel-from-bottom" aria-label="Propriedades basicas">
+      <header>Propriedades Básicas</header>
+
+      <label>
+        Nome
+        <input [ngModel]="selected.name" (ngModelChange)="updateName(selected.id, $event)" />
+      </label>
+
+      <label>
+        Tipo
+        <select [ngModel]="sprite.type" (ngModelChange)="updateType(selected.id, $event)">
+          <option value="rect">Quadrado</option>
+          <option value="circle">Círculo</option>
+          <option value="triangle">Triângulo</option>
+          <option value="sprite">Sprite</option>
+        </select>
+      </label>
+
+      <div class="field-grid">
+        <label>
+          Posição X
+          <input
+            type="number"
+            [ngModel]="selected.components.transform.x"
+            (ngModelChange)="updateTransform(selected.id, 'x', $event)"
+          />
+        </label>
+        <label>
+          Posição Y
+          <input
+            type="number"
+            [ngModel]="selected.components.transform.y"
+            (ngModelChange)="updateTransform(selected.id, 'y', $event)"
+          />
+        </label>
+        <label>
+          Largura
+          <input
+            type="number"
+            min="1"
+            [ngModel]="sprite.width"
+            (ngModelChange)="updateSize(selected.id, 'width', $event)"
+          />
+        </label>
+        <label>
+          Altura
+          <input
+            type="number"
+            min="1"
+            [ngModel]="sprite.height"
+            (ngModelChange)="updateSize(selected.id, 'height', $event)"
+          />
+        </label>
+      </div>
+
+      <label>
+        Rotação
+        <input
+          type="number"
+          [ngModel]="selected.components.transform.rotation"
+          (ngModelChange)="updateTransform(selected.id, 'rotation', $event)"
+        />
+      </label>
+
+      <label class="visible-toggle">
+        <input
+          type="checkbox"
+          [ngModel]="sprite.visible"
+          (ngModelChange)="updateVisible(selected.id, $event)"
+        />
+        Visível
+      </label>
+    </section>
+  }
+}

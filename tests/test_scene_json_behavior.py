@@ -15,6 +15,7 @@ def test_scene_loader_creates_square_from_project_json() -> None:
     assert square.name == "Square"
     assert square.transform.position == Vec2(100, 100)
     assert square.get(Sprite2D).color == (255, 0, 0)
+    assert square.get(Sprite2D).visible is True
     assert square.behaviors[0].type == "AutoMoveBehavior"
     assert square.behaviors[0].params["speed"] == 120
 
@@ -42,4 +43,3 @@ def test_engine_loads_json_and_vm_moves_square() -> None:
     engine.update(0.5)
 
     assert square.transform.position == Vec2(160, 100)
-
