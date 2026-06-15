@@ -10,30 +10,39 @@
 
 .tool-header {
   position: fixed;
-  top: 20px;
-  right: 20px;
+  top: 14px;
+  right: 14px;
   z-index: 30;
   display: grid;
   grid-template-rows: auto 1fr;
   align-items: start;
-  gap: 12px;
-  width: min(1174px, calc(100vw - 40px));
-  min-height: 100px;
-  max-height: 100px;
+  gap: 8px;
+  width: min(860px, calc(100vw - 28px));
+  min-height: 76px;
+  max-height: 76px;
   border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 8px;
-  padding: 18px 28px;
+  padding: 12px 18px;
   background: rgba(43, 44, 45, 0.9);
   box-shadow: 0 18px 60px rgba(0, 0, 0, 0.38);
   color: #ffffff;
   backdrop-filter: blur(8px);
+  transition:
+    opacity 0.16s ease,
+    visibility 0.16s ease;
+}
+
+.tool-header.ui-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .tool-header p {
   align-self: start;
   justify-self: start;
   margin: 0;
-  font-size: 18px;
+  font-size: 14px;
   font-weight: 400;
   letter-spacing: 0;
 }
@@ -42,7 +51,7 @@
   display: grid;
   grid-template-columns: auto auto 1fr auto;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
   width: 100%;
 }
 
@@ -52,7 +61,8 @@
   border-color: rgba(255, 255, 255, 0.16);
   background: rgba(255, 255, 255, 0.08);
   color: #ffffff;
-  padding: 0 11px;
+  padding: 0 9px;
+  font-size: 12px;
 }
 
 .play-button {
@@ -78,10 +88,10 @@
   left: 0;
   display: grid;
   gap: 4px;
-  min-width: 178px;
+  min-width: 150px;
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 8px;
-  padding: 8px;
+  padding: 6px;
   background: rgba(33, 34, 36, 0.96);
   box-shadow: 0 18px 44px rgba(0, 0, 0, 0.34);
 }
@@ -89,12 +99,13 @@
 .dropdown-menu span {
   padding: 4px 6px;
   color: rgba(255, 255, 255, 0.62);
-  font-size: 12px;
+  font-size: 11px;
 }
 
 .dropdown-menu button {
   justify-content: flex-start;
-  min-height: 32px;
+  min-height: 28px;
+  font-size: 12px;
   border: 0;
   background: transparent;
   color: #ffffff;
@@ -110,7 +121,7 @@
     left: 12px;
     right: 12px;
     width: auto;
-    min-height: 78px;
+    min-height: 72px;
     padding: 12px;
   }
 

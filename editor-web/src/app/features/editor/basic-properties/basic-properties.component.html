@@ -1,6 +1,10 @@
 @if (entity(); as selected) {
   @if (selected.components.sprite; as sprite) {
-    <section class="basic-properties panel-from-bottom" aria-label="Propriedades basicas">
+    <section
+      class="basic-properties panel-from-bottom"
+      [class.ui-hidden]="interaction.isDraggingSceneObject()"
+      aria-label="Propriedades basicas"
+    >
       <header>Propriedades Básicas</header>
 
       <label>

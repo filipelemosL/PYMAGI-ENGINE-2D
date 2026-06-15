@@ -1,6 +1,7 @@
 import { Component, ElementRef, ViewChild, inject } from '@angular/core';
 
 import { Entity } from '../../../core/models/scene.model';
+import { EditorInteractionService } from '../../../core/services/editor-interaction.service';
 import { SceneService } from '../../../core/services/scene.service';
 import { SelectionService } from '../../../core/services/selection.service';
 
@@ -15,6 +16,7 @@ export class ScenePreviewComponent {
 
   private readonly sceneService = inject(SceneService);
   private readonly selection = inject(SelectionService);
+  private readonly interaction = inject(EditorInteractionService);
 
   protected readonly scene = this.sceneService.currentScene;
   protected readonly selectedEntityId = this.selection.selectedEntityId;
@@ -26,6 +28,7 @@ export class ScenePreviewComponent {
     event.stopPropagation();
     this.draggingEntityId = entity.id;
     this.hasDragged = false;
+    this.interaction.startSceneObjectDrag();
     this.sceneService.selectEntity(entity.id);
   }
 
@@ -57,6 +60,7 @@ export class ScenePreviewComponent {
     }
     this.draggingEntityId = null;
     this.hasDragged = false;
+    this.interaction.stopSceneObjectDrag();
   }
 
   protected rotationTransform(entity: Entity): string {
@@ -87,8 +91,15 @@ export class ScenePreviewComponent {
       return { x: 0, y: 0 };
     }
     const rect = svg.getBoundingClientRect();
-    const x = ((event.clientX - rect.left) / rect.width) * 640;
-    const y = ((event.clientY - rect.top) / rect.height) * 360;
+    const viewWidth = 640;
+    const viewHeight = 360;
+    const scale = Math.max(rect.width / viewWidth, rect.height / viewHeight);
+    const renderedWidth = viewWidth * scale;
+    const renderedHeight = viewHeight * scale;
+    const offsetX = (rect.width - renderedWidth) / 2;
+    const offsetY = (rect.height - renderedHeight) / 2;
+    const x = (event.clientX - rect.left - offsetX) / scale;
+    const y = (event.clientY - rect.top - offsetY) / scale;
     return { x: Math.round(x), y: Math.round(y) };
   }
 }

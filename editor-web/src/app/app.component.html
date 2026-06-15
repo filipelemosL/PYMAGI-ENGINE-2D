@@ -1,7 +1,7 @@
 <main class="editor-shell">
   <pymagi-scene-preview />
 
-  <header class="tool-header panel-from-top">
+  <header class="tool-header panel-from-top" [class.ui-hidden]="interaction.isDraggingSceneObject()">
     <p>Ferramentas</p>
     <nav aria-label="Ferramentas">
       <div class="tool-dropdown">
@@ -28,5 +28,6 @@
     </nav>
   </header>
 
+  <pymagi-scene-outline />
   <pymagi-basic-properties />
 </main>

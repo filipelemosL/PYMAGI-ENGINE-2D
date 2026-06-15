@@ -1,0 +1,36 @@
+<aside
+  class="scene-outline panel-from-left"
+  [class.open]="open()"
+  [class.ui-hidden]="interaction.isDraggingSceneObject()"
+>
+  <button type="button" class="outline-toggle" (click)="toggleOpen()">
+    {{ open() ? '<' : '>' }}
+  </button>
+
+  @if (open()) {
+    <section class="outline-panel">
+      <header>Hierarquia</header>
+      <div class="scene-name">{{ scene()?.name ?? 'Cena' }}</div>
+      <div class="entity-tree">
+        @for (entity of scene()?.entities ?? []; track entity.id) {
+          <div
+            class="entity-row"
+            role="button"
+            tabindex="0"
+            [class.selected]="entity.id === selectedEntityId()"
+            (click)="select(entity.id)"
+            (keydown.enter)="select(entity.id)"
+            (keydown.space)="select(entity.id)"
+          >
+            <span class="tree-mark"></span>
+            <span class="entity-name">{{ entity.name }}</span>
+            <span class="entity-type">{{ entity.components.sprite?.type ?? 'entity' }}</span>
+            <button type="button" class="visibility-button" (click)="toggleVisible(entity, $event)">
+              {{ isVisible(entity) ? '◉' : '○' }}
+            </button>
+          </div>
+        }
+      </div>
+    </section>
+  }
+</aside>

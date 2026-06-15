@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
+import { EditorInteractionService } from '../../../core/services/editor-interaction.service';
 import { SceneService } from '../../../core/services/scene.service';
 
 @Component({
@@ -11,6 +12,7 @@ import { SceneService } from '../../../core/services/scene.service';
 })
 export class BasicPropertiesComponent {
   private readonly sceneService = inject(SceneService);
+  protected readonly interaction = inject(EditorInteractionService);
 
   protected readonly entity = this.sceneService.selectedEntity;
 

@@ -45,6 +45,9 @@ complexidade aos poucos, guiada pela curiosidade do usuario.
 - A toolbar do editor deve priorizar dropdowns progressivos. O primeiro dropdown
   ativo e `Add`, com a categoria `Objetos` permitindo adicionar Quadrado, Circulo
   e Triangulo como dados puros da cena.
+- A hierarquia deve ser uma aba lateral recolhivel na esquerda, acionada por uma
+  seta, exibindo objetos da cena e controle de visibilidade. Ao arrastar objetos
+  no scene preview, overlays de UI devem sumir ate o mouse ser liberado.
 
 ## Protocolo Obrigatorio de Mudanca Arquitetural
 
@@ -99,6 +102,9 @@ fluxos principais mudarem. Registre mudancas relevantes no log abaixo.
   dropdown `Add > Objetos` para Quadrado/Circulo/Triangulo, e botao unico
   Play/Stop com icone textual. Preview Angular e renderer Pygame passam a suportar
   rect, circle e triangle.
+- 2026-06-15: Grid do scene preview configurado para ocupar toda a viewport; UI
+  reduzida; overlays somem durante drag de objetos; adicionada aba lateral
+  `Hierarquia` com seta, selecao por lista e toggle de visibilidade.
 - 2026-06-14: Adicionada diretriz de animacoes do editor: usar apenas animacoes
   catalogadas em `editor-web/ANIMATIONS`; qualquer animacao fora da lista exige
   aprovacao previa.

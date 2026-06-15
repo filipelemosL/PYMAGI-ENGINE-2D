@@ -61,6 +61,11 @@ The toolbar should grow through progressive dropdowns. The first active dropdown
 `Add`, starting with `Objetos`: square, circle, and triangle. These objects are
 created as pure scene data and rendered by the preview.
 
+Scene hierarchy is a left-side collapsible overlay opened by an arrow. It lists
+scene objects, supports selection from the tree, and exposes visibility toggles.
+During object dragging in the scene preview, editor overlays should hide until the
+pointer is released so scene manipulation stays unobstructed.
+
 ## Architecture Change Protocol
 
 Before changing layer boundaries, data contracts, visual scripting execution, VM
